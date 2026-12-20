@@ -1,0 +1,89 @@
+---
+name: finsight-fintech-saas-design
+description: Design system, visual architecture, and UX conversion guidelines for FinSight — an institutional-grade, multi-tenant fintech transaction reporting SaaS platform. Load this skill whenever generating UI components, landing pages, interactive sandboxes, or dashboard interfaces for FinSight.
+---
+
+# FinSight UI & Landing Page Design System
+
+## 1. Core Brand Identity & Aesthetic Direction
+* **Primary Theme:** Institutional Infrastructure (Stripe / Modern Treasury aesthetic) paired with a Dark Terminal / Pipeline Inspector block for technical depth.
+* **Tone & Feel:** High-trust, audit-ready, precise, and calm. Avoid consumer-crypto neon gradients, heavy drop shadows, or playful illustrations.
+* **Key Positioning:** Communicate architectural reliability (PostgreSQL streaming, UUID lease-locked workers, RustFS object offloading, strict tenant isolation) in clear business and engineering outcomes.
+
+---
+
+## 2. Color System & Semantic Tokens
+
+### Institutional Light Surface (Primary Landing & Dashboard)
+* **Canvas Background:** `#F8FAFC` (Slate 50 — crisp, low-glare off-white)
+* **Card / Elevated Surface:** `#FFFFFF` with `1px solid #E2E8F0` (Slate 200) hairline borders
+* **Primary Ink (Headings):** `#0F172A` (Slate 900)
+* **Secondary Ink (Body):** `#475569` (Slate 600)
+* **Muted Metadata / Labels:** `#64748B` (Slate 500)
+* **Primary Brand Accent (Trust Navy):** `#1E3A8A` (Blue 900) / Hover `#1D4ED8` (Blue 700)
+
+### Developer Infrastructure Dark (Architecture / Pipeline Inspector Section)
+* **Dark Canvas:** `#09090B` (Zinc 950)
+* **Dark Card Surface:** `#18181B` (Zinc 900) with `1px solid #27272A` (Zinc 800) borders
+* **Dark Primary Ink:** `#FAFAFA` (Zinc 50)
+* **Dark Secondary Ink:** `#A1A1AA` (Zinc 400)
+
+### Semantic Status Tokens (Job & Transaction States)
+* `COMPLETED` / `SETTLED`: Background `#ECFDF5`, Text `#059669`, Border `#A7F3D0` (Emerald)
+* `PROCESSING` / `LEASE_ACTIVE`: Background `#EFF6FF`, Text `#2563EB`, Border `#BFDBFE` (Blue — pair with subtle pulsing dot)
+* `QUEUED`: Background `#F1F5F9`, Text `#475569`, Border `#CBD5E1` (Slate)
+* `FAILED`: Background `#FEF2F2`, Text `#DC2626`, Border `#FECACA` (Red)
+* `CANCELLED`: Background `#FFFBEB`, Text `#D97706`, Border `#FDE68A` (Amber)
+
+---
+
+## 3. Typography & Hierarchy
+* **Primary Sans-Serif (UI & Headings):** `Inter` or `Plus Jakarta Sans`
+  * Hero Headline: `48px–56px` (`3rem–3.5rem`), weight `700`, tracking `-0.025em`, line-height `1.1`
+  * Section Title: `32px–36px` (`2rem–2.25rem`), weight `700`, tracking `-0.02em`
+  * Card Title: `18px–20px` (`1.125rem–1.25rem`), weight `600`
+  * Body Copy: `16px` (`1rem`), weight `400`, line-height `1.6`, max-width `65ch`
+* **Monospace (Technical Proof & Data):** `JetBrains Mono` or `IBM Plex Mono`
+  * Use strictly for: Job UUIDs, Tenant IDs, file byte sizes (`6.4 MB`), row counts (`42,850 rows`), status badges, API endpoints, and filter parameters.
+  * Apply `font-variant-numeric: tabular-nums` on all financial figures, timestamps, and counters.
+
+---
+
+## 4. Layout, Spacing & Structural Rules
+* **Container Width:** Max-width `1200px` (`max-w-6xl`), centered with `24px` (`px-6`) mobile padding and `48px` (`px-12`) desktop padding.
+* **Section Rhythm:** Generous vertical breathing room (`96px` / `py-24` between major sections).
+* **Borders over Shadows:** Prefer `1px` crisp borders (`border-slate-200`) and subtle `rounded-xl` (`12px`) corners over heavy blur shadows.
+* **Grid Patterns:**
+  * **Hero:** Asymmetric 2-column split (55% value proposition & CTAs / 45% interactive live report job simulator card).
+  * **Architecture Flow:** 4-step horizontal stepper with directional connectors (`Request -> Queue -> Lease Worker -> Stream Download`).
+  * **Feature Showcase:** 4-box asymmetrical Bento Grid (1 wide card, 1 tall security card, 2 standard cards).
+
+---
+
+## 5. FinSight Landing Page Conversion Blueprint
+When generating the landing page, enforce this exact 5-section sequence:
+
+1. **Above-the-Fold Hero:**
+   * Eyebrow pill: `MULTI-TENANT FINANCIAL REPORTING ENGINE`
+   * Headline focused on high-volume async exports without database bottlenecks.
+   * Primary CTA (`#059669` or `#1E3A8A`): **Launch Live Reporting Sandbox** (direct entry to no-login demo).
+   * Secondary CTA (Ghost button): **Inspect System Architecture**.
+   * Interactive Hero Artifact: Live state-transition widget showing `QUEUED -> PROCESSING (UUID Lease Active) -> COMPLETED`.
+2. **Problem vs. Architecture Contrast (3-Column Grid):**
+   * Highlight **Zero Request Timeouts**, **Constant Memory Footprint (PostgreSQL Cursor Streaming)**, and **Deterministic Recovery (3x Exponential Backoff)**.
+3. **Interactive Pipeline Stepper (Dark Infrastructure Section):**
+   * Visualize the 4 backend stages: Tenant/RBAC Validation -> Redis/BullMQ Dispatch -> UUID Lease & Heartbeat Execution -> RustFS Streamed Download.
+4. **Asymmetrical Bento Grid (Core Capabilities):**
+   * Box 1 (Wide): Precision Ledger Slicing (interactive filter tags for Merchant, Status, Payment Method, Date Range).
+   * Box 2 (Tall): Zero-Trust Multi-Tenancy (JWT rotation, reuse detection, `ADMIN`/`ANALYST` RBAC, isolated object keys — noting pre-authenticated demo tenant for sandbox friction-free access).
+   * Box 3 (Standard): Self-Healing Worker State Machine (`QUEUED`, `PROCESSING`, `COMPLETED`, `FAILED`, `CANCELLED`).
+   * Box 4 (Standard): Decoupled RustFS Object Storage (keeping PostgreSQL lean).
+5. **Bottom Conversion Banner:**
+   * High-contrast full-width card inviting users to trigger a real async report export and download the streamed CSV with zero signup friction.
+
+---
+
+## 6. Component & Interaction Guardrails
+* **No Login Wall Friction:** Clearly label demo controls as `Sandbox Tenant: acme_payments_prod (ANALYST)` so visitors understand multi-tenancy is enforced even without a login screen.
+* **Micro-Interactions:** Status transitions should animate smoothly (`200ms ease-out`); active background workers must display a live heartbeat indicator.
+* **Accessibility:** Maintain a minimum `4.5:1` contrast ratio on all text and status pills; ensure all interactive filter pills and tabs support keyboard focus rings.

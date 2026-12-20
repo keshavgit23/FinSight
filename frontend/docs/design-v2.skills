@@ -1,0 +1,136 @@
+---
+name: finsight-fintech-saas-design
+description: Complete 9-section landing page flow, design system, visual tokens, and UX conversion blueprint for FinSight — an institutional-grade, multi-tenant fintech transaction reporting SaaS platform. Load this skill whenever generating UI components, full landing pages, interactive sandboxes, or dashboard interfaces for FinSight.
+---
+
+# FinSight UI & Complete Landing Page Design System
+
+## 1. Core Brand Identity & Aesthetic Direction
+* **Primary Theme:** Institutional Infrastructure (Stripe / Modern Treasury aesthetic) paired with a Dark Terminal / Pipeline Inspector block for technical depth.
+* **Tone & Feel:** High-trust, audit-ready, precise, and calm. Avoid consumer-crypto neon gradients, heavy drop shadows, or playful illustrations.
+* **Key Positioning:** Translate backend engineering reliability (cursor-based PostgreSQL streaming, UUID lease-locked workers, RustFS object offloading, strict tenant isolation) into tangible operational speed and data integrity.
+
+---
+
+## 2. Color System & Semantic Tokens
+
+### Institutional Light Surface (Primary Landing & Dashboard)
+* **Canvas Background:** `#F8FAFC` (Slate 50 — crisp, low-glare off-white)
+* **Card / Elevated Surface:** `#FFFFFF` with `1px solid #E2E8F0` (Slate 200) hairline borders
+* **Primary Ink (Headings):** `#0F172A` (Slate 900)
+* **Secondary Ink (Body):** `#475569` (Slate 600)
+* **Muted Metadata / Labels:** `#64748B` (Slate 500)
+* **Primary Brand Accent (Trust Navy):** `#1E3A8A` (Blue 900) / Hover `#1D4ED8` (Blue 700)
+
+### Developer Infrastructure Dark (Architecture & Security Sections)
+* **Dark Canvas:** `#09090B` (Zinc 950)
+* **Dark Card Surface:** `#18181B` (Zinc 900) with `1px solid #27272A` (Zinc 800) borders
+* **Dark Primary Ink:** `#FAFAFA` (Zinc 50)
+* **Dark Secondary Ink:** `#A1A1AA` (Zinc 400)
+
+### Semantic Status Tokens (Job & Transaction States)
+* `COMPLETED` / `SETTLED`: Background `#ECFDF5`, Text `#059669`, Border `#A7F3D0` (Emerald)
+* `PROCESSING` / `LEASE_ACTIVE`: Background `#EFF6FF`, Text `#2563EB`, Border `#BFDBFE` (Blue — pair with subtle pulsing dot)
+* `QUEUED`: Background `#F1F5F9`, Text `#475569`, Border `#CBD5E1` (Slate)
+* `FAILED`: Background `#FEF2F2`, Text `#DC2626`, Border `#FECACA` (Red)
+* `CANCELLED`: Background `#FFFBEB`, Text `#D97706`, Border `#FDE68A` (Amber)
+
+---
+
+## 3. Typography & Hierarchy
+* **Primary Sans-Serif (UI & Headings):** `Inter` or `Plus Jakarta Sans`
+  * Hero Headline: `48px–56px` (`3rem–3.5rem`), weight `700`, tracking `-0.025em`, line-height `1.1`
+  * Section Title: `32px–36px` (`2rem–2.25rem`), weight `700`, tracking `-0.02em`
+  * Card Title: `18px–20px` (`1.125rem–1.25rem`), weight `600`
+  * Body Copy: `16px` (`1rem`), weight `400`, line-height `1.6`, max-width `65ch`
+* **Monospace (Technical Proof & Data):** `JetBrains Mono` or `IBM Plex Mono`
+  * Use strictly for: Job UUIDs, Tenant IDs, file byte sizes (`6.4 MB`), row counts (`42,850 rows`), status badges, API endpoints, and filter parameters.
+  * Apply `font-variant-numeric: tabular-nums` on all financial figures, timestamps, and counters.
+
+---
+
+## 4. Layout, Spacing & Responsive Guardrails
+* **Container Width:** Max-width `1200px` (`max-w-6xl`), centered with `24px` (`px-6`) mobile padding and `48px` (`px-12`) desktop padding.
+* **Section Rhythm:** Generous vertical breathing room (`96px` / `py-24` between major sections).
+* **Borders over Shadows:** Prefer `1px` crisp borders (`border-slate-200`) and subtle `rounded-xl` (`12px`) corners over heavy blur shadows.
+* **Responsive Breakpoints:**
+  * Mobile (`< 768px`): Single-column stacked layouts; horizontal scroll or vertical timeline for the 4-step pipeline; hamburger menu or compact CTA-only top bar.
+  * Tablet (`768px–1023px`): 2-column Bento grid; stacked hero with full-width interactive job card below headline.
+  * Desktop (`>= 1024px`): Full 12-column grid with asymmetrical hero (7 cols copy / 5 cols interactive artifact) and 4-box Bento grid.
+
+---
+
+## 5. Complete 9-Section Landing Page Flow
+When generating the FinSight landing page, implement all **9 sections** in this exact top-to-bottom sequence:
+
+### Section 1: Sticky Top Navigation Bar
+* **Structure:** Full-width sticky header (`backdrop-blur-md bg-slate-50/85 border-b border-slate-200 h-16`).
+* **Left:** FinSight geometric ledger mark + `FinSight` wordmark + subtle `v1.0` monospace badge.
+* **Center Links (Desktop):** Smooth-scroll anchors to `#why-async`, `#architecture`, `#capabilities`, and `#security`.
+* **Right Actions:** Ghost link (`API Spec` or `GitHub`) + solid primary CTA button (`Launch Live Sandbox`).
+
+### Section 2: Above-the-Fold Hero (5-Second Value Hook)
+* **Layout:** Asymmetric 2-column desktop split (55% left narrative / 45% right interactive artifact).
+* **Left Column:**
+  * Eyebrow pill: `MULTI-TENANT FINANCIAL REPORTING ENGINE`
+  * Headline: **High-volume transaction reporting without database bottlenecks.**
+  * Subheadline: Stream millions of payment records into audit-ready CSV exports asynchronously—backed by tenant-isolated access, lease-locked background workers, and object storage.
+  * Dual CTAs: Primary solid button (`Launch Live Reporting Sandbox`) + Secondary outline button (`Inspect System Architecture`).
+* **Right Column (Interactive Hero Artifact):**
+  * Live simulated report job card displaying `Tenant: acme_payments_prod` and animated state transitions: `QUEUED` -> `PROCESSING (UUID Lease Active • Heartbeat OK)` -> `COMPLETED (42,850 rows • 6.4 MB • Ready to Stream)`.
+
+### Section 3: Technical Guarantees & Stack Trust Strip
+* **Structure:** Compact horizontal bar (`bg-white border-y border-slate-200 py-6`) bridging the hero and body sections.
+* **Content:** 4 scannable architectural proof pills with monochrome icons:
+  1. `PostgreSQL Cursor Streaming` (Zero memory spikes)
+  2. `Redis + BullMQ Workers` (3x exponential backoff)
+  3. `RustFS Object Storage` (S3-compatible streaming)
+  4. `JWT Rotation + RBAC` (Strict tenant isolation)
+
+### Section 4: Pain vs. Architecture Contrast ("Why Async Matters")
+* **Narrative:** Contrast traditional synchronous exports (which lock HTTP threads, spike Node.js RAM, and time out on large date ranges) against FinSight's decoupled pipeline.
+* **3 Outcome Cards:**
+  1. **Zero Request Timeouts:** API calls return immediately with a tracked job ID while dedicated workers execute heavy SQL reads.
+  2. **Constant Memory Footprint:** Cursor-based PostgreSQL streaming pipes rows directly into RustFS object storage without buffering full datasets in memory.
+  3. **Deterministic Recovery:** Transient failures trigger automatic exponential backoff retries (up to 3 attempts) without corrupting output files.
+
+### Section 5: Interactive 4-Step Pipeline Stepper (Dark Infrastructure Section)
+* **Surface:** Full-width Dark Canvas (`#09090B`) section (`#architecture`) for visual contrast and engineering authority.
+* **Interactive Horizontal Stepper:** Users can click or auto-step through the 4 backend lifecycle stages:
+  1. **Scoped Request & Validation:** Tenant membership and role (`ADMIN` / `ANALYST`) verified; filters (merchant, status, payment method, date range) validated and stored in PostgreSQL.
+  2. **Distributed Queueing:** BullMQ dispatches the job via Redis to an isolated background worker pool.
+  3. **Lease-Protected Execution:** Worker claims the job with a unique UUID lease token and renews heartbeats while streaming rows to a unique RustFS object key—blocking stale workers.
+  4. **Direct Stream Download:** Metadata (record count, file size) is committed, and the API streams the CSV directly from object storage to the HTTP response.
+
+### Section 6: Asymmetrical Bento Grid (Core Capabilities)
+* **Surface:** Return to Institutional Light (`#F8FAFC`) (`#capabilities`).
+* **4-Box Asymmetrical Grid:**
+  * **Box 1 (Wide — 7 cols): Precision Ledger Slicing.** Interactive UI preview of filter chips (`Merchant`, `Status: SETTLED`, `Method: UPI / Card`, `Date Range`) updating a live query summary.
+  * **Box 2 (Tall — 5 cols, spans 2 rows): Fault-Tolerant Worker Lifecycle.** Visual state-machine diagram covering all 5 states (`QUEUED`, `PROCESSING`, `COMPLETED`, `FAILED`, `CANCELLED`) with UUID lease ownership and heartbeat renewal indicators.
+  * **Box 3 (Standard — 3.5 cols): Storage Separated from Compute.** Explains why storing generated CSVs in RustFS with unique attempt object keys keeps PostgreSQL fast and lean.
+  * **Box 4 (Standard — 3.5 cols): Full Report Management APIs.** Highlights Catalog, Create, History, Detail, and Streamed Download endpoints with strict filter validation.
+
+### Section 7: Zero-Trust Security & Multi-Tenancy Strip
+* **Purpose:** Explicitly prove enterprise security compliance (`#security`) even though the public sandbox omits a login screen for friction-free testing.
+* **Layout:** 2-column split card (`bg-slate-900 text-white rounded-2xl p-10`):
+  * **Left:** Explains JWT access token verification, refresh token rotation with reuse detection, session revocation, and `ADMIN` vs. `ANALYST` role-based access control.
+  * **Right:** Visualizes tenant-scoped isolation (`Tenant A` vs. `Tenant B` isolated merchant queries, worker jobs, and RustFS object keys) alongside a clear callout badge: `Public Demo Mode: Pre-authenticated as sandbox_tenant_01 (ANALYST)`.
+
+### Section 8: Bottom Conversion Banner
+* **Structure:** High-contrast callout container (`bg-blue-950 text-white rounded-2xl p-12 text-center`).
+* **Headline:** **Test the reporting pipeline with real-time job tracking.**
+* **Subtext:** Trigger an asynchronous transaction export, watch worker lease transitions live, and download the streamed CSV—no signup or credentials required.
+* **Primary CTA:** `Open Interactive Reporting Demo` (`#10B981` Emerald button).
+
+### Section 9: Minimalist Product Footer
+* **Structure:** Clean 3-column footer (`bg-white border-t border-slate-200 py-12 text-sm text-slate-500`).
+* **Left:** FinSight logo + one-line summary (`Asynchronous multi-tenant financial reporting engine.`).
+* **Center:** Quick navigation links (`Why Async`, `System Architecture`, `Capabilities`, `Security Model`).
+* **Right:** Engineering & Demo links (`Live Sandbox`, `API Reference`, `System HLD`, `GitHub Repository`).
+
+---
+
+## 6. Component & Interaction Guardrails
+* **No Login Wall Friction:** Clearly label demo controls as `Sandbox Tenant: acme_payments_prod (ANALYST)` so visitors understand multi-tenancy is enforced even without a login screen.
+* **Micro-Interactions:** Status transitions should animate smoothly (`200ms ease-out`); active background workers must display a live heartbeat indicator.
+* **Accessibility:** Maintain a minimum `4.5:1` contrast ratio on all text and status pills; ensure all interactive filter pills, stepper tabs, and buttons support keyboard focus rings.

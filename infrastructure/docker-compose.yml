@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16
+    pull_policy: if_not_present
+    container_name: finsight-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: finsight
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: finsight_db
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - finsight_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finsight -d finsight_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    pull_policy: if_not_present
+    container_name: finsight-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - finsight_redis_data:/data
+
+  rustfs:
+    image: rustfs/rustfs:latest
+    pull_policy: if_not_present
+    container_name: finsight-rustfs
+    restart: unless-stopped
+    command: /data
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY}
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - finsight_rustfs_data:/data
+
+volumes:
+  finsight_postgres_data:
+  finsight_redis_data:
+  finsight_rustfs_data:

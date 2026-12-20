@@ -1,0 +1,12 @@
+node_modules/
+tmp/
+report-*.csv
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
