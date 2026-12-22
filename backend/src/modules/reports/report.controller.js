@@ -6,6 +6,7 @@ const {
     createReportJob,
     getReportHistory,
     getReportById,
+    getMetrics
 } = require("./report.service");
 
 // Report catalogue
@@ -196,10 +197,46 @@ const createReport = async (req, res, next) => {
     }
 };
 
+const getSummary = async (req, res) => {
+    try {
+        const tenantId =
+            req.tenantId ||
+            req.tenant?.id ||
+            req.user?.tenantId ||
+            req.headers['x-tenant-id'] ||
+            req.query.tenant_id;
+        if (!tenantId) {
+            return res.status(400).json({ error: 'tenant_id is required' });
+        }
+
+        const { start_date, end_date, merchant_id } = req.query;
+
+        if (start_date && Number.isNaN(Date.parse(start_date))) {
+            return res.status(400).json({ error: 'Invalid start_date; expected ISO-8601 date' });
+        }
+        if (end_date && Number.isNaN(Date.parse(end_date))) {
+            return res.status(400).json({ error: 'Invalid end_date; expected ISO-8601 date' });
+        }
+
+        const summary = await getMetrics({
+            tenantId,
+            start_date,
+            end_date,
+            merchant_id,
+        });
+
+        return res.status(200).json(summary);
+    } catch (error) {
+        console.error('Error in getSummary controller:', error);
+        return res.status(500).json({ error: 'Failed to fetch transaction metrics' });
+    }
+};
+
 module.exports = {
     createReport,
     getReportCatalog,
     getReports,
     getReportById: getReportByIdController,
     downloadReport: downloadReportController,
+    getSummary
 };

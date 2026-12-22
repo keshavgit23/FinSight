@@ -12,7 +12,7 @@ WITH merchant_list AS (
 ),
 generated AS (
     SELECT n
-    FROM generate_series(1, :transaction_count) AS series(n)
+    FROM generate_series(1, 50000) AS series(n)
 ),
 mapped AS (
     SELECT
@@ -38,7 +38,7 @@ mapped AS (
             ELSE 'CANCELLED'
         END AS status,
 
-        TIMESTAMPTZ '2026-12-13 00:00:00+00'
+        NOW()
             - (((g.n * 37) % 90) * INTERVAL '1 day')
             - (((g.n * 7919) % 86400) * INTERVAL '1 second')
             AS created_at

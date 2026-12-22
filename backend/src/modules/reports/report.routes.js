@@ -7,6 +7,7 @@ const {
     getReports,
     getReportById,
     downloadReport,
+    getSummary
 } = require("./report.controller");
 
 const router = express.Router();
@@ -25,5 +26,8 @@ router.post("/", createReport);
 
 // GET /api/reports/:id/download
 router.get("/:id/download", downloadReport);
+
+//GET /api/reports/metrics/summary
+router.get("/metrics/summary", getSummary)
 
 module.exports = router;

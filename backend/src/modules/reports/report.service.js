@@ -148,9 +148,68 @@ const getReportById = async ({
     return result.rows[0] || null;
 };
 
+const getMetrics = async ({
+  tenantId,
+  start_date,
+  end_date,
+  merchant_id,
+}) => {
+  const params = [tenantId];
+  const conditions = ['tenant_id = $1'];
+
+  // Add optional filters only if the caller provided them
+  if (start_date) {
+    params.push(start_date);
+    conditions.push(`created_at >= $${params.length}`);
+  }
+  if (end_date) {
+    params.push(end_date);
+    conditions.push(`created_at <= $${params.length}`);
+  }
+  if (merchant_id) {
+    params.push(merchant_id);
+    conditions.push(`merchant_id = $${params.length}`);
+  }
+
+  const result = await pool.query(
+    `SELECT 
+       status, 
+       COUNT(*)::int AS count,
+       COALESCE(SUM(amount), 0)::numeric(18,2) AS volume
+     FROM transactions
+     WHERE ${conditions.join(' AND ')}
+     GROUP BY status`,
+    params
+  );
+
+  // Combine the rows into one clean summary object
+  const summary = {
+    total_count: 0,
+    total_volume: 0,
+    by_status: {
+      SUCCESS: { count: 0, volume: 0 },
+      FAILED: { count: 0, volume: 0 },
+      PENDING: { count: 0, volume: 0 },
+      CANCELLED: { count: 0, volume: 0 },
+    },
+  };
+
+  for (const row of result.rows) {
+    const vol = Number(row.volume);
+    summary.total_count += row.count;
+    summary.total_volume = Number((summary.total_volume + vol).toFixed(2));
+
+    if (summary.by_status[row.status]) {
+      summary.by_status[row.status] = { count: row.count, volume: vol };
+    }
+  }
+
+  return summary;
+};
 
 module.exports = {
     createReportJob,
     getReportHistory,
     getReportById,
+    getMetrics
 };
